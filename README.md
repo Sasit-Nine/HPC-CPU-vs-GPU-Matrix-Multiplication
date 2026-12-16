@@ -25,6 +25,17 @@
 - CUDA Toolkit (`nvcc`)
 - Linux / WSL และ `make`
 
+## เครื่องที่ใช้ทดลอง
+
+| รายการ | ค่า |
+|---|---|
+| GPU | NVIDIA GeForce GTX 1080 Ti (Slurm partition `nvidia-gtx1080`) |
+| Compute Capability | 6.1 |
+| SMs | 28 |
+| Max Threads per Block | 1024 |
+| GPU Memory | 11,264 MiB |
+| CUDA | Toolkit 12.4 (nvcc V12.4.131), Driver 550.163.01 |
+
 ## Build
 
 ```bash
@@ -52,6 +63,13 @@ nvcc -O2 -std=c++17 -o gpu src/gpu.cu
 ```bash
 ./cpu 1024
 ./gpu 1024 128
+```
+
+บนคลัสเตอร์ Slurm ต้องรันผ่าน `srun` เพราะ login node ไม่มี GPU:
+
+```bash
+srun -p nvidia-gtx1080 ./gpu 1024 128
+srun -p nvidia-gtx1080 ./scripts/run_all.sh
 ```
 
 แต่ละครั้งจะพิมพ์ Execution Time และเขียนเมทริกซ์ผลลัพธ์ลงไฟล์
