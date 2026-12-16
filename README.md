@@ -130,6 +130,7 @@ cd datasets && ../test_loader    # อ่าน dataset_256.bin แล้วพ�
 | GPU 32 Threads | 11.47 | 454.41 |
 | GPU 64 Threads | 10.44 | 498.92 |
 | **GPU 128 Threads** | **10.17** | **512.20** |
+| GPU 256 Threads | 15.11 | 344.94 |
 | GPU 512 Threads | 10.78 | 483.38 |
 | GPU 1024 Threads | 11.57 | 450.49 |
 
