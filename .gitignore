@@ -1,0 +1,20 @@
+# ไฟล์ที่ build ได้
+/cpu
+/gpu
+/test_loader
+datasets/generate_dataset
+datasets/test_loader
+
+# ผลลัพธ์จากการรัน (สร้างใหม่ได้ด้วย scripts/run_all.sh)
+outputs/*
+!outputs/.gitkeep
+
+# Word lock file
+~$*
+*.tmp
+
+# ร่างเก่าของ dataset_loader (compile ไม่ผ่าน) ตัวจริงคือ src/dataset_loader.cuh
+tools/dataset_loader_draft.cu
+
+# สำเนาทำงานของรายงาน (ตัวที่ commit อยู่ใน report/)
+/*.docx
