@@ -90,6 +90,15 @@ RUNS=3 SIZES="1024" ./scripts/run_all.sh    # กำหนดจำนวนร�
 
 > ขนาด 2048 บน CPU ใช้เวลาประมาณ 40–80 วินาทีต่อรอบ
 
+### ตรวจความถูกต้องของผลลัพธ์
+
+```bash
+python3 scripts/check_accuracy.py --csv outputs/accuracy.csv
+```
+
+ใช้ผล CPU เป็น Reference แล้วเทียบกับไฟล์ GPU ทุกไฟล์ (Max Abs Error, RMSE และจำนวนค่าที่ไม่ตรง)
+และตรวจผล CPU ซ้ำกับ A × B ที่คำนวณใหม่จาก dataset ด้วย numpy ต้องติดตั้ง `numpy` ก่อน
+
 ### ทดสอบการอ่าน dataset
 
 ```bash
