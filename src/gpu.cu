@@ -92,6 +92,7 @@ int main(int argc, char* argv[]) {
   cudaMemcpy(C.data(), d_c, size*sizeof(int32_t), cudaMemcpyDeviceToHost);
 
   cudaEventRecord(stop,0);
+  cudaEventSynchronize(stop);
   cudaEventElapsedTime(&time, start, stop);
   cudaEventDestroy(start);
   cudaEventDestroy(stop);

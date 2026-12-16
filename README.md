@@ -138,5 +138,6 @@ cd datasets && ../test_loader    # อ่าน dataset_256.bin แล้วพ�
 
 ## ข้อควรรู้
 
-- `src/gpu.cu` เรียก `cudaEventElapsedTime()` โดยไม่ได้เรียก `cudaEventSynchronize(stop)` ก่อน บางครั้งจึงได้เวลาเป็น `0 ms` (พบที่ N = 2048)
-  ถ้าจะวัดใหม่ ควรเพิ่ม `cudaEventSynchronize(stop);` ก่อน `cudaEventElapsedTime(...)`
+- เวอร์ชันแรกของ `src/gpu.cu` ไม่ได้เรียก `cudaEventSynchronize(stop)` ก่อน `cudaEventElapsedTime()` บางครั้งจึงได้เวลาเป็น `0 ms`
+  แก้แล้วในเวอร์ชันปัจจุบัน และรันใหม่เฉพาะ Configuration ที่ได้ 0 ms หรือยังไม่เคยรัน (ทำเครื่องหมาย † ไว้ในรายงาน)
+- เวลา GPU ในรายงานวัดเพียงครั้งเดียวต่อ Configuration ถ้าต้องการค่าเฉลี่ยให้รัน `scripts/run_all.sh`
